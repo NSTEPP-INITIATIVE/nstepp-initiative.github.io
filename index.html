@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSTEPP Breakthrough Scenario</title>
+<meta name="claude:search" content="Interactive policy simulation and tabletop exercise. The player makes seven decisions during a fictional AI capability breakthrough and watches the same choices play out with and without NSTEPP, a student policy proposal. Side-by-side timelines, a final debrief and adjustable assumptions. Includes the full policy memo. Choose-your-path scenario, decision game, counterfactual explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE work: a tabletop exercise for a policy class
+   IDEA one set of choices, run twice on the same clock
+   PICTURE paired bars racing toward the attack date
+   COLOUR ice, ink, blue for NSTEPP, pink only for the attack
+   TYPE Space Grotesk + Inter
+   LAYOUT label strip, title, race chart, then the decision */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4fa);--soft:light-dark(#3b5763,#a5c3cf);--card:light-dark(#fff,#0d3140);--line:light-dark(#a9c9d5,#2c5565);--wo:light-dark(#5b7581,#8fabb7);--wi:light-dark(#0757d8,#6fb0ff);--hot:light-dark(#cf0f5b,#ff5c9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(23px,3vw,30px)}h3{font-size:17px;letter-spacing:0}
+p{margin:0}.wrap{max-width:1080px;margin:auto;padding:0 max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--wi);outline-offset:2px}
+.btn{min-height:44px;padding:8px 20px;border-radius:6px;border:1px solid var(--ink);background:none;font-weight:600}
+.btn.go{background:var(--ink);color:var(--bg)}.btn:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.tag{position:sticky;top:0;z-index:5;background:#06222e;color:#fff;font-size:14px;line-height:1.4;padding:9px 0}
+.tag b{background:#fff;color:#06222e;padding:1px 8px;border-radius:3px;margin-right:6px;white-space:nowrap}
+.wrap.head{padding-top:26px;padding-bottom:18px}.head p{max-width:68ch;margin-top:10px}
+</style>
+<div class="tag"><div class="wrap"><b>Student proposal</b> Fictional scenario for a class. Not a government product.</div></div>
+<header class="wrap head"><h1>Same breakthrough, two worlds</h1>
+<p>An AI lab’s unreleased model learns to break into water-utility controls. You make seven decisions, each from a different seat. Every choice plays out twice: once as things work today, and once with NSTEPP, a proposed standing channel between federal specialists and AI labs.</p><a class="btn" href="#brief">Read the policy memo</a></header>
+
+<style>
+.race{background:var(--card);border-block:1px solid var(--line);padding:18px 0 14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin-bottom:12px}.key span::before{content:"";display:inline-block;width:14px;height:10px;margin-right:7px;border-radius:2px;background:var(--c)}
+.clock{display:grid;grid-template-columns:190px minmax(0,1fr) 74px;gap:0 12px;align-items:center;padding:7px 0}
+.clock>b{font-weight:500;font-size:15px;line-height:1.3}
+.track{position:relative;height:38px;background:color-mix(in srgb,var(--line) 28%,transparent)}
+.bar{position:absolute;height:15px;border-radius:0 3px 3px 0;transition:width .7s ease;background:var(--c)}
+.bar.never{background:repeating-linear-gradient(115deg,var(--c) 0 5px,transparent 5px 10px)}
+.mark{position:absolute;top:0;bottom:0;border-left:2px dashed var(--soft);transition:left .7s}.mark.hit{border-left:3px solid var(--hot)}
+.val{font-size:14px;line-height:19px;white-space:nowrap;font-weight:600}
+.axis{height:26px;position:relative;font-size:13px;color:var(--soft)}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}.axis span:first-child{transform:none}
+.note{font-size:14px;color:var(--soft);margin-top:4px}
+@media(max-width:600px){.clock{grid-template-columns:minmax(0,1fr) 66px}.clock>b{grid-column:1/-1;margin-bottom:5px}.clock .sp{display:none}}
+</style>
+<section class="race" aria-label="Timeline comparing both worlds"><div class="wrap">
+<div class="key"><span style="--c:var(--wo)">Without NSTEPP</span><span style="--c:var(--wi)">With NSTEPP</span><span style="--c:var(--hot)">Attack begins</span></div>
+<div id="race"></div></div></section>
+
+<style>
+main.wrap{padding-top:26px;padding-bottom:44px}
+.prog{display:flex;gap:5px;margin-bottom:18px}.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--ink)}
+.seat{font-weight:600;margin-bottom:6px}.sit{max-width:70ch;margin:10px 0 18px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.opt:hover{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.opt b,.opt span{display:block}.opt span{color:var(--soft);font-size:15px}
+.world{background:var(--card);border-radius:8px;padding:14px 16px 16px;border:1px solid var(--line)}.world h3{color:var(--c);margin-bottom:6px}
+.why{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;font-size:15px;max-width:75ch}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:12px 0}.grid i{aspect-ratio:1;border-radius:2px;border:1px solid var(--c)}.grid i.ok{background:var(--c)}
+.big{font:600 40px/1 "Space Grotesk",sans-serif}
+.verdict{background:var(--ink);color:var(--bg);border-radius:8px;padding:20px;margin:18px 0}.verdict p{margin-top:8px;max-width:70ch}
+.checks{list-style:none;margin:10px 0 0;padding:0}.checks li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.sec{margin-top:34px}.sec>p{max-width:70ch;margin-top:8px}
+.sl{display:grid;gap:14px;margin:16px 0}.sl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.sl input{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--wi)}
+details{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:600;padding:9px 0}details li{margin:6px 0}
+footer{background:#06222e;color:#dff1f7;padding:26px 0;font-size:15px}footer p{max-width:75ch}footer p+p{margin-top:8px}
+</style>
+<main class="wrap" id="main" aria-live="polite"></main>
+<style>
+.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}.btn.go{color:var(--bg)}
+.head .btn{margin-top:16px}.memo{display:none}
+body.m .head,body.m .race,body.m #main{display:none}body.m .memo{display:block}
+.memo{background:var(--card);padding:26px 0 44px}.memo p,.memo dl,.memo ol{max-width:70ch;margin:12px 0 0}.memo h1{font-size:clamp(26px,3.6vw,38px);margin:24px 0 12px}.memo h2{margin-top:34px}.memo h3{margin-top:22px}
+.memo dt{font-weight:600}.memo dd{margin:0 0 10px}.memo sup{font-size:12px;line-height:0}.memo a{color:inherit;overflow-wrap:anywhere}
+.memo .btn.go{color:var(--bg)}.memo table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}.memo th,.memo td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}.memo tbody td:first-child{font-weight:600}
+.memo ol{padding-left:1.8em;font-size:14px}.memo ol li{margin:6px 0}
+@media(max-width:600px){.memo thead{display:none}.memo tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.memo td{display:block;border:0;padding:3px 0}.memo td+td::before{content:attr(data-l) ": ";font-weight:600}.memo tbody td:first-child{font-size:17px}}
+</style>
+<article class="memo" id="memo"><div class="wrap"><a class="btn" href="#play">Back to the scenario</a>
+<h1 id="memo-h" tabindex="-1">National Security Technicians Embedded for Partnered Policy (NSTEPP)</h1>
+<p><strong>To brief:</strong> Cybersecurity and Infrastructure Security Agency (CISA)<br>December 8, 2026</p>
+<h2>I. Bottom Line</h2><p><em>AI safety verification cannot substitute for continuous national-security threat intelligence. The federal government should pilot NSTEPP: a voluntary, two-way channel between vetted federal specialists and frontier AI labs.</em></p><p><strong>NSTEPP</strong> is a standing threat-intelligence and coordination mechanism, drawing on the information-sharing models of state and local fusion centers, CISA Protective Security Advisors and Defense Counterintelligence and Security Agency representatives.</p><dl><dt>What</dt><dd>a standing two-way channel that shares adversary context with labs and brings capability signals and security vulnerabilities to government.</dd><dt>When</dt><dd>continuously, during model development, internal evaluation, not only after incidents or audits.</dd><dt>Where</dt><dd>at the interface of frontier labs, federal cyber and national-security bodies.</dd></dl><h2>II. Background</h2><p>Congress has not enacted comprehensive AI legislation, and proposals such as the FRONTIER Act remain pending. Public opinion is also unsettled: Mitts and Raviv find that broad support for oversight coexists with sharper partisan disagreement over whether government should lead.<sup>[1]</sup> A shared security mission may offer common ground.</p><p>In September 2026, NSA, CISA and FBI reported that China-based AI companies were running industrial-scale distillation campaigns against U.S. models, and called for a coordinated response with information-sharing across government, industry and allies.<sup>[2]</sup> Experts also recognize theft of model weights as a real risk.<sup>[3][4]</sup></p><p>California has moved furthest to legislatively mitigate frontier AI risk. Building on SB 53, SB 813 and AB 1405, California’s November report recommends baseline standards, licensed Independent Verification Organizations (IVOs), broader incident reporting and emergency shutdown authority.<sup>[3]</sup> The report holds that developer practices must be “verified independently against standards set by the state.” NSTEPP would complement this work, even if the recommendations are not yet law.</p><h2>III. Challenges and Opportunities</h2><p>Existing programs in Washington center on model evaluations, vulnerabilities, sector alerts and policy, but there is a coordination gap. A June 2026 executive order opened voluntary early access to certain models and led to Gold Eagle, a clearinghouse for AI-related cyber vulnerabilities.<sup>[5]</sup> The Center for Advancing Innovation and Standards for Superintelligence (CAISSI) tests frontier models, including unreleased ones, with interagency experts and in classified settings.<sup>[6]</sup> Industry-led sector Information Sharing and Analysis Centers (ISACs) distribute threat information to their sector members.</p><h3>Threat Disclosure vs. Threat Discourse</h3><p>NSTEPP’s distinct job would be to maintain a continuous working relationship that follows the rate of improvement inside labs, sends intelligence back to them and helps determine what a new capability means for defense and intelligence. Jim Mitre of RAND warns that, currently, the government’s “limited view inside AI labs” makes it difficult to act during the short window a breakthrough offers.<sup>[7]</sup></p><p>On December 2 the NSA urged an immediate transition to post-quantum cryptography, and eight technology companies, including the labs who had voluntarily disclosed the vulnerabilities to the NSA, issued backing statements.<sup>[8]</sup> The voluntary disclosures and public messaging did not clearly separate immediate risks from longer-term migration needs. There was no joint NSA-industry account, and not until three days later did Anthropic and OpenAI confirm their role and say the findings posed no immediate threat to the public.<sup>[9]</sup> NSTEPP, in scenarios like this, would help the necessary parties share information as timely as possible - outlining what is known, who is at risk, the level of urgency and an action plan - from within the lab.</p><h3>Legal Cover for Labs</h3><p>Anne Neuberger, writing about critical infrastructure, argues that chief executives “will not authorize sensitive data sharing without legal cover.”<sup>[10]</sup> The same logic applies to AI labs: the Cybersecurity Information Sharing Act of 2015 (CISA 2015) protects sharing of defined cyber threat indicators and defensive measures, but is set to expire on December 11.<sup>[11]</sup> The SI Force has also recommended at least 12 months of regulatory liability limits for good-faith cyber reporting.<sup>[12]</sup> This creates an opening to write AI-specific legal protections, though those should not cover negligence or replace mandatory reporting.</p><h2>IV. Conclusion</h2><p>Whether federal legislation or state frameworks lead AI regulatory policy, verification and intelligence are different jobs. NSTEPP offers a practical way to move from post-discovery escalation to routine defense, without first resolving every debate about AI regulation.</p><h2>V. Recommendations</h2><p>Launch a 12-month voluntary pilot with two or three labs, hosted by CISA with NSA, FBI and CAISSI participation, reporting to the SI Force. Expand it only if it shortens warning and response times and stays within agreed limits on what information technicians can access and how they use it. Because this is a voluntary program, the pilot should report who declines and why. Timelines below run from the pilot’s charter.</p><table><thead><tr><th>Stakeholder</th><th>Recommendation</th><th>First step (timing)</th><th>Measure of success</th></tr></thead><tbody><tr><td data-l="Stakeholder">Congress</td><td data-l="Recommendation">Reauthorize CISA 2015; enact a narrow safe harbor and time-limited liability protection for AI security and capability disclosures; fund a pilot with independent oversight</td><td data-l="First step (timing)">Prevent or repair any CISA 2015 lapse (now); draft pilot authority (2027)</td><td data-l="Measure of success">Long-term law enacted; pilot funded</td></tr><tr><td data-l="Stakeholder">White House Super Intelligence Force</td><td data-l="Recommendation">Define NSTEPP’s role relative to CAISSI, Gold Eagle and ISACs</td><td data-l="First step (timing)">Interagency charter (months 0–3)</td><td data-l="Measure of success">One named owner for each type of report</td></tr><tr><td data-l="Stakeholder">CISA (pilot host), with NSA and FBI</td><td data-l="Recommendation">Assign cleared NSTEPP technicians; deliver adversary context to labs</td><td data-l="First step (timing)">Pilot with 2–3 labs (months 3–12)</td><td data-l="Measure of success">Time from threat detection to lab notice</td></tr><tr><td data-l="Stakeholder">CAISSI</td><td data-l="Recommendation">Contribute evaluators; define capability thresholds that trigger escalation</td><td data-l="First step (timing)">Shared threshold list (months 0–6)</td><td data-l="Measure of success">Threshold crossings flagged before release</td></tr><tr><td data-l="Stakeholder">Frontier AI labs</td><td data-l="Recommendation">Join voluntarily; name cleared contacts; report security and capability signals</td><td data-l="First step (timing)">Participation agreement with data limits (months 3–6)</td><td data-l="Measure of success">Time from discovery to disclosure</td></tr><tr><td data-l="Stakeholder">ISACs and infrastructure operators</td><td data-l="Recommendation">Turn findings into sector-specific mitigations</td><td data-l="First step (timing)">Handoff protocol and tabletop exercise (months 6–12)</td><td data-l="Measure of success">Time from alert to mitigation</td></tr><tr><td data-l="Stakeholder">California (GovOps, Cal OES)</td><td data-l="Recommendation">Keep verification separate from intelligence sharing, with a defined referral path</td><td data-l="First step (timing)">Include NSTEPP technicians in the proposed incident coordination group (2027)</td><td data-l="Measure of success">Referrals acted on; no classified material in audits</td></tr></tbody></table><h2>Sources</h2><ol><li>T. Mitts and S. Raviv, “How Elite Communication Shapes the Emerging Politics of AI Regulation,” Perspectives on Politics, online Nov. 24, 2026.</li><li>NSA, CISA and FBI, Joint Advisory AA26-251A, Sept. 8, 2026.</li><li>California Government Operations Agency, AI Safety in 2026 and Beyond, Nov. 16, 2026.</li><li>S. Nevo, D. Lahav, A. Karpur, Y. Bar-On, H. A. Bradley and J. Alstott, Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models, RAND Corporation, 2024. <a href="https://www.rand.org/pubs/research_reports/RRA2849-1.html">https://www.rand.org/pubs/research_reports/RRA2849-1.html</a></li><li>Executive Order 14409, June 2, 2026; White House, GOLD EAGLE announcement, July 14, 2026.</li><li>NIST, CAISI frontier AI national security testing agreements, May 5, 2026.</li><li>J. Mitre, “How AI Innovation Becomes Geopolitical Power,” Foreign Affairs, Dec. 2026.</li><li>A. Greenberg and L. Newman, “All Hands on Deck: How to Understand the NSA’s and Big Tech’s Encryption Warnings,” WIRED, Dec. 2026, wired.com.</li><li>OpenAI and Anthropic, joint statement on advances in cryptography, Dec. 5, 2026; NSA post-quantum guidance, Dec. 2, 2026.</li><li>A. Neuberger, “Super Intelligence-Era Critical Infrastructure Cyber Defense Plan,” a16z, Nov. 12, 2026.</li><li>6 U.S.C. § 1510, as amended by the Continuing Appropriations and Extensions Act, 2027.</li><li>Cloud Security Alliance, research note on the Super Intelligence Force’s Nov. 12, 2026 liability recommendations.</li></ol><p><a class="btn go" href="#play">Play the scenario</a></p></div></article>
+<footer><div class="wrap"><p><strong>Student proposal.</strong> NSTEPP (National Security Technicians Embedded for Partnered Policy) does not exist. It is proposed in a policy brief for a master’s technology policy class. Nothing here is produced, reviewed or endorsed by any agency, company or official named.</p><p>Tamarack AI, its model, the LinkPoint gateway and all events are invented. Every duration is an assumption, not data. Built with Claude, an AI tool, from the accompanying brief.</p></div></footer>
+
+<script>
+{
+const S=[
+{seat:"You are Congress",day:"60 days before the breakthrough",t:"The law that protects companies sharing threat information is about to lapse",
+s:"Lab lawyers say they will not authorize sensitive disclosures without legal cover. Civil-liberties groups warn against a blank check. This vote applies in both worlds.",
+o:[["Pass a narrow safe harbor","Time-limited and good-faith only. Negligence stays punishable, but lawyers must still check each disclosure."],["Let it lapse and debate it properly","Avoids rushing a flawed law. Companies share at their own risk meanwhile."],["Pass broad immunity","Fastest way to get lawyers out of the room. Covers careless conduct too."]],
+wo:["Lab counsel has a defined category to work within, but no regular person to disclose to.","Counsel tells staff to send nothing outside without sign-off.","Counsel relaxes. The lab could disclose quickly, if it knew whom to call."],
+wi:["The pilot’s participation agreement can cite the safe harbor, so the lab signs on.","The lab is still considering the pilot, but its counsel wants strict limits before signing.","The lab joins readily. Critics note that the pilot now sits beside a shield for negligence."],
+b:"The brief asks Congress for narrow protection that does not “cover negligence or replace mandatory reporting.”"},
+{seat:"You are the White House Super Intelligence Force",day:"30 days before the breakthrough",t:"How much should federal technicians see inside the lab?",
+s:"You are writing the pilot’s charter. This choice exists only in the NSTEPP world. In the other, the question never comes up.",
+o:[["Limited, logged access","Security and capability signals only, with independent oversight. Technicians may miss something outside that scope."],["Open access","Weights, customer logs and research notes. Nothing is missed, but a new set of accounts can be stolen."],["Scheduled briefings only","No one sits inside the lab. Least intrusive, but news waits for the next meeting."]],
+wo:["No charter. The lab can reach existing programs for testing and vulnerability reports, each with its own intake.","No charter. The lab’s data stays where it is.","No charter. The lab’s contacts are whoever its staff happen to know."],
+wi:["Two cleared technicians start work. They have a named contact, a log and a list of things they may not touch.","Technicians have wide access, and lab staff begin keeping sensitive work away from them.","A monthly call goes on the calendar, with a number for urgent matters."],
+b:"The brief says to expand the pilot only if it “stays within agreed limits” on what technicians can access and how they use it."},
+{seat:"You are the head of security at Tamarack AI, the lab",day:"Day 0",t:"Your unreleased model just broke into a simulated water plant",
+s:"In an internal test it got through LinkPoint, a remote-access gateway used by many utilities. It worked twice in nine tries. You cannot yet say whether it would work on real equipment.",
+o:[["Keep testing until you are sure","A false alarm would cost credibility and scare utilities."],["Report it now, marked unconfirmed","Starts the clock, but outsiders may overreact to a shaky result."],["Tell only the gateway’s maker","The company that can fix it hears first. Government hears later, if at all."]],
+wo:["The team tests alone. No one outside the building knows there is a question.","The report enters a general queue. Someone has to work out which office owns it.","The maker opens a ticket. Government eventually hears secondhand."],
+wi:["What the channel knows depends on your charter: embedded technicians help size the result, while a briefing would wait.","The report goes to a named contact who knows the model and can say what “twice in nine” means.","The maker opens a ticket, and the finding surfaces sooner through routine contact with the lab."],
+b:"The brief’s measure for labs is the time from discovery to disclosure."},
+{seat:"You are CISA, with NSA and FBI",day:"Day 2",t:"A foreign group is probing the same gateway",
+s:"Intelligence shows a state-linked group scanning LinkPoint and trying to siphon answers from U.S. models. You may not know about Tamarack’s test. Tamarack does not know about the group. Neither half looks urgent alone.",
+o:[["Hold it and keep watching","Protects the source. You may learn who the group is targeting."],["Send the lab a sanitized warning","Strips out how you know. Takes work, and some risk to the source."],["Publish an advisory naming the group","Everyone hears at once, including the group."]],
+wo:["The lab is never told. It still thinks it has a research curiosity.","You have a warning but no cleared recipient at the lab. Finding one takes days.","The lab reads it with everyone else. The group sees it too and speeds up."],
+wi:["The channel exists, but nothing is sent down it. The lab is never told.","A technician hands it to a cleared contact, and the lab sees that its test result matches a live threat.","The lab reads it with everyone else. The group speeds up, and the channel added nothing."],
+b:"The brief’s channel is two-way: it “shares adversary context with labs” as well as collecting from them."},
+{seat:"You are CAISSI, the federal model-testing center",day:"Ahead of the Day 14 release",t:"Tamarack plans to release the model on Day 14",
+s:"You can advise the lab, but not order it. And you can only advise on what you have been told by then.",
+o:[["Advise a hold until a fix exists","Buys time. Costs the lab revenue, and rivals may release something similar."],["Advise defenders-first access","Utilities and security firms use it to find holes sooner. More hands means more chance of a leak."],["Raise no objection","Two successes in nine is thin evidence for delaying a product."]],
+wo:["","",""],wi:["","",""],
+b:"The brief asks CAISSI for shared thresholds, so crossings are “flagged before release.”"},
+{seat:"You are the water sector’s ISAC, speaking for utilities",day:"When the warning reaches you",t:"What do you tell the utilities?",
+s:"Most have one or two people on IT. They will act on clear instructions and ignore vague ones. Your members have been burned by false alarms.",
+o:[["One joint notice in four parts","What is known, who is at risk, how urgent, what to do. Every party must agree on the wording first."],["“Patch everything now”","Goes out in a day. Some will fix the wrong thing first."],["Wait for the maker’s finished patch","One clean instruction instead of three partial ones."]],
+wo:["Lab, agencies and maker each draft their own version. Agreeing on one takes days.","It goes out fast. Utilities flood the helpline asking which systems it means.","Nothing goes out. A few utilities hear rumors."],
+wi:["The technicians already have both halves of the story, so the draft is agreed quickly.","It goes out fast, and utilities are just as confused. A better channel cannot fix a vague message.","Nothing goes out. Knowing earlier does not help if no one is told."],
+b:"The brief says the early-December encryption warnings “did not clearly separate immediate risks from longer-term migration needs.”"},
+{seat:"You are California’s GovOps and Cal OES",day:"The same week",t:"A state-licensed auditor wants the file",
+s:"Under the state’s proposed system, an independent auditor is checking Tamarack’s safety practices. It has heard something happened and asks for everything. This applies in both worlds.",
+o:[["Send a referral, without the intelligence","The auditor learns a safety test was failed, not what spies know. It must judge with less."],["Hand over the whole file","Full transparency. Classified material enters an audit system not built for it."],["Refuse until it is over","Nothing leaks. The audit certifies practices it could not examine."]],
+wo:["With no set path, lawyers improvise a referral. It works this time.","The file spreads across audit systems, and the group learns it has been noticed.","The auditor signs off without knowing."],
+wi:["The referral follows a path agreed in advance. Verification and intelligence stay separate.","The file spreads across audit systems. NSTEPP’s own material is now in it.","The auditor signs off without knowing, and NSTEPP looks like a way around oversight."],
+b:"The brief says “verification and intelligence are different jobs,” and sets “no classified material in audits” as a measure."}];
+
+const A0={attack:24,adv:100,speed:100};let A={...A0},picks=[],shown=false;
+const declined=p=>p[0]===1&&p[1]===1;
+function run(p,nst,a=A){ // days; all constants are assumptions
+ const v=nst&&!declined(p)?a.adv/100:0,mix=(w,n)=>w+(n-w)*v,ch=p[1]??0,r={};
+ const law=[[4,1],[7,4],[3,1]][p[0]??0],wait=ch===2?9:5;
+ const test=[[9,wait],[0,0],[12,8]][p[2]??1];
+ r.D=Math.round(mix(law[0]+test[0],law[1]+test[1]+[0,2,2][ch]));
+ const N=[null,Math.round(mix(9,ch===2?6:3)),4][p[3]??1];r.N=N;
+ const F=N===null?r.D+6:Math.max(r.D,N);
+ r.A=F+[Math.round(mix(3,1)),1,8][p[5]??0];
+ r.early=p[4]===2||r.D>=14;
+ r.H=Math.max(1,a.attack-(p[3]===2?4:0)-(p[4]!==undefined&&r.early?4:0)-(p[4]===1&&!r.early?1:0)-(p[6]===1?2:0)-(nst&&!declined(p)&&ch===1?3:0));
+ const k=([.12,.08,.12][p[5]??0]+(p[4]===1&&!r.early?.03:0))*a.speed/100;
+ r.P=r.A>=r.H?0:Math.round(100*(1-Math.exp(-k*(r.H-r.A))));return r}
+
+const $=id=>document.getElementById(id);
+function race(){
+ const n=picks.length,w=run(picks,false),x=run(picks,true),M=40,pc=d=>Math.min(100,d/M*100)+'%';
+ const C=[["Lab tells government",'D',0,3],["Government warns lab",'N',2,4],["Utilities get instructions",'A',0,6]];
+ const bar=(v,s,c,top,on)=>!on?'':`<div class="bar ${v===null?'never':''}" style="--c:${c};top:${top}px;left:${pc(s)};width:${v===null?pc(M-s):pc(Math.max(.4,v-s))}"></div>`;
+ const val=(v,on)=>!on?'':v===null?'never':'Day '+v;
+ $('race').innerHTML=C.map(([l,k,s,at])=>{const on=n>=at;return`<div class="clock"><b>${l}</b><div class="track"><div class="mark" style="left:${pc(14)}"></div>${bar(w[k],s,'var(--wo)',3,on)}${bar(x[k],s,'var(--wi)',20,on)}<div class="mark hit" style="left:${pc(w.H)};bottom:50%"></div><div class="mark hit" style="left:${pc(x.H)};top:50%"></div></div><div class="val"><span style="color:var(--wo)">${val(w[k],on)}</span><br><span style="color:var(--wi)">${val(x[k],on)}</span></div></div>`}).join('')
+ +`<div class="clock" style="padding:0"><span class="sp"></span><div class="axis"><span style="left:0">Day 0</span><span style="left:${pc(14)}">14, release</span><span style="left:${pc(28)}">28</span></div><span></span></div>`
+ +`<p class="note">${n<3?'Bars fill in as you decide. ':''}Attack begins on ${w.H===x.H?`Day ${w.H} in both worlds`:`Day ${w.H} without NSTEPP and Day ${x.H} with it`}.${declined(picks)?' The lab declined the pilot, so both worlds now run the same.':''}</p>`}
+
+function rel(p,nst){const r=run(p,nst);
+ if(r.D>=14)return`The government first hears of the test on Day ${r.D}, after release. Your advice never had a chance, and attackers can now use the model too.`;
+ if(p[4]===2)return"The model ships on schedule. Attackers get the same capability that defenders do.";
+ const q=nst&&!declined(p)?"A shared threshold was agreed months ago, so the lab expected this call.":"You hear in time, but with no agreed threshold it takes a tense argument.";
+ return q+(p[4]===0?" It holds the release.":" It opens access to defenders first.")}
+function texts(i){const c=picks[i];if(i===4)return[rel(picks,false),rel(picks,true)];
+ let w=S[i].wo[c],x=S[i].wi[c];
+ if(declined(picks)&&i>=1)x=i===1?"With no legal cover and open access demanded, the lab declines to join. The pilot records the refusal and the reason.":"The lab never joined the pilot. "+w;
+ return[w,x]}
+const pair=([w,x])=>`<div class="two"><div class="world" style="--c:var(--wo)"><h3>Without NSTEPP</h3><p>${w}</p></div><div class="world" style="--c:var(--wi)"><h3>With NSTEPP</h3><p>${x}</p></div></div>`;
+const prog=n=>`<div class="prog" role="img" aria-label="${n} of 7 decisions made">${S.map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+
+function verdict(){const w=run(picks,false),x=run(picks,true),c=[
+ [!declined(picks),"Lab joined","The lab took part voluntarily"],
+ [x.A<w.A&&x.D<=w.D&&(x.N??99)<=(w.N??99),"Faster","Warnings and instructions arrived sooner"],
+ [picks[1]!==1,"Access limits","Technicians saw only what they needed"],
+ [picks[0]!==2,"Accountability","Negligence was not shielded"],
+ [picks[6]===0,"Audit kept separate","The auditor got a referral, without intelligence"]];
+ const ok=c.every(y=>y[0]);let h,t;
+ if(ok){h="The pilot passes: expand it";t="It was faster and stayed inside its limits, which is the brief’s test for expansion."}
+ else if(!c[0][0]){h="No pilot to judge";t="The lab declined. A voluntary program is only as good as the terms it offers. The brief asks the pilot to report who declines and why."}
+ else if(!c[1][0]){h="The pilot fails: it was not faster";t="Speed is the reason for the program. If it does not shorten the clocks, the brief’s own test says not to expand it."}
+ else{h="Faster, but not ready to expand";t="It shortened the clocks, but a safeguard failed. Under the brief’s test, speed alone is not enough."}
+ return{c,h,t,w,x}}
+function all(){let m=0,e=0,l=0,ps=0;const keep=picks;
+ for(let i=0;i<2187;i++){picks=[...i.toString(3).padStart(7,'0')].map(Number);const v=verdict(),d=v.x.P-v.w.P;d>0?m++:d<0?l++:e++;if(v.c.every(y=>y[0]))ps++}
+ picks=keep;return{m,e,l,ps}}
+const pct=n=>Math.round(n/2187*100)+'%';
+function stats(){const a=all(),v=verdict(),g=(n,c)=>`<div class="grid" style="--c:${c}" role="img" aria-label="${n} of 100 utilities protected">${Array.from({length:100},(_,i)=>`<i class="${i<n?'ok':''}"></i>`).join('')}</div>`;
+ $('res').innerHTML=`<div class="two">${[['Without NSTEPP',v.w,'var(--wo)'],['With NSTEPP',v.x,'var(--wi)']].map(([l,r,c])=>`<div class="world" style="--c:${c}"><h3>${l}</h3><div class="big">${r.P} of 100</div><p>utilities protected when the attack begins on Day ${r.H}</p>${g(r.P,c)}<p>${r.early?'Model was released before the danger was dealt with.':'Danger was flagged before release.'}</p></div>`).join('')}</div>
+ <div class="verdict"><h2>${v.h}</h2><p>${v.t}</p></div><ul class="checks">${v.c.map(([o,l,t])=>`<li><b>${o?'Met':'Not met'}</b><span>${l}: ${t.charAt(0).toLowerCase()+t.slice(1)}</span></li>`).join('')}</ul>`;
+ $('paths').innerHTML=`Across all 2,187 ways to play, under these settings NSTEPP protects <strong>more utilities in ${pct(a.m)}</strong>, the same number in ${pct(a.e)} and <strong>fewer in ${pct(a.l)}</strong>. It passes the full expansion test in <strong>${pct(a.ps)}</strong>. These describe the model’s assumptions, not the real world.`;race()}
+
+function end(){
+ $('main').innerHTML=prog(7)+`<h2 style="margin-bottom:14px" tabindex="-1" id="hd">What your seven decisions did</h2><div id="res"></div>
+ <section class="sec"><h2>Now try to break the argument</h2><p>The gap above depends on assumptions. Change them and the results, chart and totals all update.</p>
+ <div class="sl">${[['adv','How much of NSTEPP’s assumed speed advantage is real',0,100,10,'%'],['attack','Day the attack would begin',8,36,1,''],['speed','How fast utilities act on instructions, compared with assumed',25,200,25,'%']].map(([k,l,a,b,s,u])=>`<label for="s-${k}"><span>${l}</span><b id="v-${k}">${A[k]}${u}</b><input type="range" id="s-${k}" min="${a}" max="${b}" step="${s}" value="${A[k]}" data-u="${u}"></label>`).join('')}</div>
+ <button class="btn" id="rs">Reset assumptions</button><p id="paths"></p></section>
+ <section class="sec"><h2>Your choices</h2><ul class="checks">${S.map((s,i)=>`<li style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><span>${s.seat.replace(/^You are (the )?/,'').replace(/^./,c=>c.toUpperCase())}</span><b>${s.o[picks[i]][0]}</b></li>`).join('')}</ul>
+ <div class="nav"><button class="btn go" id="re">Play again</button><button class="btn" id="bk">Change last decision</button><button class="btn" id="cp">Copy my results</button></div></section>
+ <details><summary>How the model works, and what it leaves out</summary><ul>
+ <li>Disclosure without NSTEPP takes 3 to 7 days depending on legal cover, plus 9 if the lab keeps testing or 12 if it tells only the maker. With NSTEPP, 1 to 4 days, plus 5 (9 with briefings only) or 8. Open access or briefings only adds 2.</li>
+ <li>A sanitized warning reaches the lab on Day 9 without NSTEPP, Day 3 with it, or Day 6 with briefings only. A public advisory lands on Day 4 in both. If the lab is never warned, urgency is recognized 6 days after disclosure.</li>
+ <li>A joint notice then takes 3 days without NSTEPP and 1 with it. “Patch everything” takes 1 and waiting for the patch takes 8, in both.</li>
+ <li>The attack is due on Day 24. A public advisory or early release moves it up 4 days each, defenders-first access 1, a leaked audit file 2, and open technician access 3.</li>
+ <li>Each day, about 11% of unprotected utilities act on clear instructions, about 8% on vague ones, and about 14% on clear ones with defenders-first access.</li>
+ <li>The model leaves out false alarms, the program’s cost, agencies misusing what they learn, rivalry between labs, and the chance that technicians grow too close to their hosts. Each would weaken the case for NSTEPP.</li></ul></details>`;
+ stats();
+ document.querySelectorAll('.sl input').forEach(e=>e.oninput=()=>{const k=e.id.slice(2);A[k]=+e.value;$('v-'+k).textContent=e.value+e.dataset.u;stats()});
+ $('rs').onclick=()=>{A={...A0};for(const k in A){$('s-'+k).value=A[k];$('v-'+k).textContent=A[k]+$('s-'+k).dataset.u}stats()};
+ $('re').onclick=()=>{picks=[];shown=false;A={...A0};draw(true);scrollTo(0,0)};$('bk').onclick=back;
+ $('cp').onclick=async()=>{const v=verdict(),t=`STUDENT PROPOSAL: fictional NSTEPP scenario, not a government product\n\n${S.map((s,i)=>`${i+1}. ${s.seat}: ${s.o[picks[i]][0]}`).join('\n')}\n\nUtilities protected: ${v.w.P} of 100 without NSTEPP, ${v.x.P} with\nSettings: ${A.adv}% speed advantage, attack Day ${A.attack}, utility speed ${A.speed}%\n${v.h}. ${v.t}`;
+ try{await navigator.clipboard.writeText(t);$('cp').textContent='Copied'}catch(e){$('cp').textContent='Copy was blocked'}}}
+function back(){if(!picks.length)return;picks.pop();A={...A0};shown=false;draw(true)}
+function draw(move){race();
+ if(picks.length===7&&!shown)end();
+ else{const i=shown?picks.length-1:picks.length,s=S[i];
+ $('main').innerHTML=prog(picks.length)+`<p class="seat">${s.seat}. ${s.day}.</p><h2 id="hd" tabindex="-1">${s.t}</h2>`+(shown?`<p class="sit">You chose: <strong>${s.o[picks[i]][0]}</strong></p>${pair(texts(i))}<p class="why">${s.b}</p><div class="nav"><button class="btn go" id="nx">${i===6?'See what happened':'Next decision'}</button><button class="btn" id="bk">Choose again</button></div>`
+ :`<p class="sit">${s.s}</p><div class="opts">${s.o.map((o,j)=>`<button class="opt" data-j="${j}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join('')}</div>${i?'<div class="nav"><button class="btn" id="bk">Back</button></div>':''}`);
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{picks.push(+b.dataset.j);shown=true;draw(true)});
+ if($('nx'))$('nx').onclick=()=>{shown=false;draw(true)};if($('bk'))$('bk').onclick=back}
+ if(move){$('hd').focus({preventScroll:true});const r=document.querySelector('.race');const y=r.getBoundingClientRect().top+scrollY-60;scrollTo({top:y})}}
+function start(d){if(d&&Array.isArray(d.picks)){picks=d.picks;shown=!!d.shown;A={...A0,...d.A}}draw()}
+window.claude?.hot?.snapshot?.(()=>({picks,shown,A}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+const view=first=>{const m=location.hash==='#brief';document.body.classList.toggle('m',m);if(first===true&&!m)return;scrollTo(0,0);if(m)$('memo-h').focus({preventScroll:true})};
+document.querySelectorAll('a[href="#brief"],a[href="#play"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash=a.getAttribute('href');}));
+addEventListener('hashchange',view);view(true);
+}
+</script></body></html>
